@@ -31,6 +31,7 @@ const DIM1_LABELS = {
   Waterfall: "Step / Category", CohortRetention: "Cohort (row)",
   Line: "Series (line)", Scatter: "Group / Color (optional)",
   CohortPnL: "Line item (row)",
+  OrgChart: "Person id (node)",
 };
 
 const DIM2_LABELS = {
@@ -45,6 +46,7 @@ const DIM2_LABELS = {
   ForceGraph: "Target node", Gauge: "Target (optional)",
   CohortRetention: "Period since start", Line: "X axis (ordered)",
   CohortPnL: "Period (column)",
+  OrgChart: "Manager id (parent)",
 };
 
 // Primary-measure label overrides (defaults to "Value (numeric)")
@@ -72,8 +74,11 @@ const NO_DIM1 = new Set(["Histogram", "Hexbin", "KPI", "Gauge", "Scatter"]);
 // Distribution/raw charts that plot EVERY row — aggregation doesn't apply,
 // so hide the Aggregation control for them.
 const HIDE_AGG = new Set([
-  "SwarmPlot", "BoxPlot", "Voronoi", "Histogram", "Ridgeline", "Hexbin", "Scatter",
+  "SwarmPlot", "BoxPlot", "Voronoi", "Histogram", "Ridgeline", "Hexbin", "Scatter", "OrgChart",
 ]);
+
+// Charts with no numeric measure (the measure field is hidden and not required).
+const NO_MEASURE = new Set(["OrgChart"]);
 
 // Charts that expose a "Cumulative" toggle (running-sum the series).
 const CUMULATIVE_CHARTS = new Set(["Line"]);
@@ -112,10 +117,21 @@ export default function App() {
       : []),
 
     // Measure
-    { type: "column", name: "measure",
-      label: MEASURE_LABELS[chartType] || "Value (numeric)",
-      source: "source", allowMultiple: false,
-      allowedTypes: ["number", "integer"] },
+    ...(!NO_MEASURE.has(chartType)
+      ? [{ type: "column", name: "measure",
+           label: MEASURE_LABELS[chartType] || "Value (numeric)",
+           source: "source", allowMultiple: false,
+           allowedTypes: ["number", "integer"] }]
+      : []),
+
+    // Org chart card fields
+    ...(chartType === "OrgChart"
+      ? [
+          { type: "column", name: "nodeLabel", label: "Name", source: "source", allowMultiple: false },
+          { type: "column", name: "nodeSubtitle", label: "Title", source: "source", allowMultiple: false },
+          { type: "column", name: "nodeGroup", label: "Group / color (e.g. department)", source: "source", allowMultiple: false },
+        ]
+      : []),
 
     // Second measure (only for charts that plot an X/Y pair, e.g. Voronoi)
     ...(NEEDS_MEASURE2.has(chartType)
@@ -258,8 +274,9 @@ export default function App() {
   // Guards
   // --------------------------------------------------
   const isConfigured =
-    config.source && config.measure &&
-    (NO_DIM1.has(chartType) || config.dimension1);
+    config.source && (NO_MEASURE.has(chartType) || config.measure) &&
+    (NO_DIM1.has(chartType) || config.dimension1) &&
+    (chartType !== "OrgChart" || config.dimension2);
   const hasData = sigmaData && Object.keys(sigmaData).length > 0;
 
   if (!isConfigured) {

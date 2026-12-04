@@ -1,20 +1,20 @@
 # CLAUDE.md — AI jumpstart for the Sigma Custom Plugins repo
 
 This repo is **ONE Sigma Computing custom plugin** (a Vite + React 18 SPA) that
-hosts **35 chart types** behind a chart-type dropdown, deployed to GitHub Pages.
+hosts **36 chart types** behind a chart-type dropdown, deployed to GitHub Pages.
 Read this first to orient quickly. Companion details live in the session memory
 files; this file is the authoritative architecture + conventions doc.
 
-- **Prod URL (plugin Production URL):** `https://rjcampa.github.io/sigma/`
-- **Standalone preview (no Sigma):** `https://rjcampa.github.io/sigma/?demo`
-- **Local dev:** `npm run dev` → `https://localhost:5173/sigma/` (HTTPS, self-signed)
+- **Prod URL (plugin Production URL):** `https://ryzewith.github.io/sigma-plugins/`
+- **Standalone preview (no Sigma):** `https://ryzewith.github.io/sigma-plugins/?demo`
+- **Local dev:** `npm run dev` → `https://localhost:5173/sigma-plugins/` (HTTPS, self-signed)
 
 ---
 
 ## 1. What it is
 
 A single Sigma plugin that switches its renderer based on a `chartType` config
-value. Not 35 plugins — one plugin, 35 chart components. Charting libs:
+value. Not 36 plugins — one plugin, 36 chart components. Charting libs:
 - **Nivo 0.99** — most charts (d3-based)
 - **Observable Plot** — Histogram, Ridgeline, Hexbin (statistical)
 - **react-force-graph-2d** — ForceGraph (animated-particle network, canvas)
@@ -31,7 +31,7 @@ click→cross-filter selection and pagination past Sigma's row cap.
 | File | Role |
 |---|---|
 | `index.html` | Root; sets the global Inter font + antialiasing on `#root` |
-| `vite.config.js` | `base: "/sigma/"`, React plugin, **basicSsl** (HTTPS dev server) |
+| `vite.config.js` | `base: "/sigma-plugins/"`, React plugin, **basicSsl** (HTTPS dev server) |
 | `src/main.jsx` | Entry. `?demo` → `DevPreview`; else **dynamically** imports `@sigmacomputing/plugin` + `App`. Imports the Inter font. |
 | `src/App.jsx` | The Sigma-connected shell: builds the editor panel dynamically per chart, reads data/config, derives `theme`, routes to the lazy chart, renders the selection chip. Holds the per-chart **label maps + sets** (see §4). |
 | `src/charts.js` | **Plugin-free** registry: `CHART_TYPES` (ordered) + `CHART_COMPONENTS` (`React.lazy` map). Imported by both App and DevPreview. |
@@ -40,7 +40,7 @@ click→cross-filter selection and pagination past Sigma's row cap.
 | `src/aggregate.js` | `aggregate(values, method)`, `AGG_METHODS` (Sum/Average/Count/Min/Max/Median). |
 | `src/format.js` | `formatNum(n, mode)`, `makeFormatter(config)` (bind to Nivo `valueFormat`). |
 | `src/DevPreview.jsx` | Standalone `?demo` harness: mock data + toolbar + URL deep-links. |
-| `src/plugins/*.jsx` | The 35 chart components, plus `PlotFigure.jsx` (Observable Plot→React wrapper) and `useContainerSize.js` (measure hook for hand-rolled SVG charts). |
+| `src/plugins/*.jsx` | The 36 chart components, plus `PlotFigure.jsx` (Observable Plot→React wrapper) and `useContainerSize.js` (measure hook for hand-rolled SVG charts). |
 
 ---
 
@@ -111,8 +111,8 @@ Per-chart behavior is driven by **Sets in App.jsx** — add a new chart's name h
    add mock columns if it needs a new shape).
 5. Build + verify (§7) + push to `main` (auto-deploys).
 
-The 35 charts today, by group: **Matrix** (Heatmap, Calendar) · **Hierarchical**
-(Treemap, Sunburst, CirclePacking, Tree, Icicle) · **Part-to-Whole** (Pie, Waffle,
+The 36 charts today, by group: **Matrix** (Heatmap, Calendar) · **Hierarchical**
+(Treemap, Sunburst, CirclePacking, Tree, Icicle, OrgChart) · **Part-to-Whole** (Pie, Waffle,
 Funnel) · **Flow** (Sankey, Chord, Network, ForceGraph) · **Ranking/Time** (Line,
 Bump, AreaBump, Stream) · **Comparison** (Radar, RadialBar, Bullet, Marimekko,
 ParallelCoordinates) · **Distribution** (Scatter, SwarmPlot, BoxPlot, Voronoi) ·
@@ -159,7 +159,7 @@ Waterfall, CohortRetention, CohortPnL).
 
 ## 7. Dev / test / deploy
 
-**Local dev (HTTPS):** `npm run dev` → `https://localhost:5173/sigma/`. The dev server
+**Local dev (HTTPS):** `npm run dev` → `https://localhost:5173/sigma-plugins/`. The dev server
 is HTTPS (`@vitejs/plugin-basic-ssl`) because Sigma is HTTPS and browsers block an
 `http://` plugin iframe (mixed content). Self-signed → open the URL once and accept the
 cert; Safari often won't carry the exception into the iframe, so **use Chrome** or the
@@ -176,7 +176,7 @@ hung/failed deploy does NOT affect the live site (previous deploy persists).
 
 **Verification (how this project was built — do this):**
 - Headless Chrome screenshot, then **Read the PNG** to visually verify look/correctness:
-  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-sandbox --ignore-certificate-errors --window-size=1000,640 --hide-scrollbars --virtual-time-budget=6500 --screenshot=/tmp/x.png "https://localhost:5173/sigma/?demo&chart=Pie"`
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-sandbox --ignore-certificate-errors --window-size=1000,640 --hide-scrollbars --virtual-time-budget=6500 --screenshot=/tmp/x.png "https://localhost:5173/sigma-plugins/?demo&chart=Pie"`
 - For pass/fail smoke: `--dump-dom` + grep for `<svg>` / `<canvas>` / `<table>` and
   `INFO:CONSOLE` errors.
 - Montage many small screenshots into one grid via a local HTML file + Chrome (no
@@ -193,7 +193,7 @@ hung/failed deploy does NOT affect the live site (previous deploy persists).
 
 ## 8. Feature set already shipped
 
-- **35 chart types** (see §5).
+- **36 chart types** (see §5).
 - **Aggregation** (Sum/Avg/Count/Min/Max/Median), per group, measure-only.
 - **Color palettes**: 11 curated (Sigma/Aurora/Ocean/Meadow/Ember/Sunset/Berry/Slate/
   Pastel/Viridis/Mono) + **Custom** (6 swatches) + **Reverse**.

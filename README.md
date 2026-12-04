@@ -5,14 +5,14 @@ Built with React + [Nivo](https://nivo.rocks/) charts, deployed to GitHub Pages.
 
 ## Included Visualizations
 
-**35 chart types**, selectable from the **Chart Type** dropdown. Built on
+**36 chart types**, selectable from the **Chart Type** dropdown. Built on
 [Nivo](https://nivo.rocks/), [Observable Plot](https://observablehq.com/plot/),
 and [react-force-graph](https://github.com/vasturiano/react-force-graph) (all d3-based).
 
 | Group | Charts |
 |-------|--------|
 | **Matrix / Grid** | Heatmap, Calendar |
-| **Hierarchical** | Treemap, Sunburst, CirclePacking, Tree, Icicle |
+| **Hierarchical** | Treemap, Sunburst, CirclePacking, Tree, Icicle, OrgChart |
 | **Part-to-Whole** | Pie, Waffle, Funnel |
 | **Flow / Relationship** | Sankey, Chord, Network, ForceGraph |
 | **Ranking / Time-series** | Line, Bump, AreaBump, Stream |
@@ -35,16 +35,16 @@ Median), **Number Format**, **Font**, **Text Size**, **Background**, **Accent**,
 ## Quick Start
 
 **Live:**
-- Plugin (use as the Production URL in Sigma) → `https://rjcampa.github.io/sigma/`
-- Standalone preview, no Sigma needed → `https://rjcampa.github.io/sigma/?demo`
+- Plugin (use as the Production URL in Sigma) → `https://ryzewith.github.io/sigma-plugins/`
+- Standalone preview, no Sigma needed → `https://ryzewith.github.io/sigma-plugins/?demo`
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/rjcampa/sigma.git
-cd sigma
+git clone https://github.com/RYZEwith/sigma-plugins.git
+cd sigma-plugins
 npm install
 
-# 2. Run locally (serves HTTPS at https://localhost:5173/sigma/)
+# 2. Run locally (serves HTTPS at https://localhost:5173/sigma-plugins/)
 npm run dev
 
 # 3. Deploy (auto-deploys on push to main via GitHub Actions)
@@ -52,7 +52,7 @@ git push origin main
 ```
 
 > **Tip:** to eyeball the charts without Sigma, open the `?demo` URL (live or
-> `https://localhost:5173/sigma/?demo`). It renders every chart on mock data and
+> `https://localhost:5173/sigma-plugins/?demo`). It renders every chart on mock data and
 > has dropdowns for chart type, color scheme, and light/dark — pick a specific
 > chart with `?demo&chart=Network`.
 
@@ -62,8 +62,8 @@ git push origin main
 
 1. In Sigma, go to **Administration** → **Account** → **Custom Plugins** → **Add**
 2. **Name:** e.g. "Custom Viz"
-3. **Production URL:** `https://rjcampa.github.io/sigma/`
-4. **Development URL:** `https://localhost:5173/sigma/` (note **https** and the `/sigma/` path)
+3. **Production URL:** `https://ryzewith.github.io/sigma-plugins/`
+4. **Development URL:** `https://localhost:5173/sigma-plugins/` (note **https** and the `/sigma-plugins/` path)
 5. **Create Plugin**
 
 ### Use the Plugin in a Workbook
@@ -76,17 +76,17 @@ git push origin main
 
 > **GitHub Pages** is already configured (Settings → Pages → Source: GitHub Actions).
 > Pushing to `main` builds and deploys automatically. The `base` in `vite.config.js`
-> is `"/sigma/"` to match the repo name.
+> is `"/sigma-plugins/"` to match the repo name.
 
 ## Local Development
 
 ```bash
-npm run dev   # https://localhost:5173/sigma/
+npm run dev   # https://localhost:5173/sigma-plugins/
 ```
 
 The dev server runs over **HTTPS** (via `@vitejs/plugin-basic-ssl`) because Sigma
 runs on HTTPS and browsers block an insecure (`http://`) plugin iframe inside it.
-The cert is self-signed, so the first time, open `https://localhost:5173/sigma/`
+The cert is self-signed, so the first time, open `https://localhost:5173/sigma-plugins/`
 directly and accept the browser warning, then point the plugin element at the
 Development URL. If Safari keeps blocking the self-signed iframe, use Chrome or the
 deployed Production URL.

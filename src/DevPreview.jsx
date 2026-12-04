@@ -68,9 +68,21 @@ function makeMockData() {
       ? -Math.round(30 + rand() * 110)
       : Math.round(60 + rand() * 180));
   }
+  // Org chart: a parent-child table (person id, manager id); two people have no
+  // manager, so the plugin's virtual top node sits above them.
+  const depts = ["Operations", "Marketing", "Customer Service", "Finance", "R&D"];
+  const titles = ["Director", "Manager", "Team Lead", "Specialist", "Associate"];
+  const pid = [], mgr = [], pname = [], ptitle = [], pdept = [];
+  for (let i = 0; i < 240; i++) {
+    pid.push(`P${i}`);
+    mgr.push(i < 2 ? null : `P${Math.floor((i - 2) / 4)}`);
+    pname.push(`Person ${i}`);
+    ptitle.push(titles[Math.min(4, Math.floor(Math.log(i + 1) / Math.log(4)))]);
+    pdept.push(depts[i < 2 ? 0 : Math.floor((i - 2) / 4) % depts.length]);
+  }
   return {
     cat, sub, time, date, value, value2, from, to, delta, cohort, period, users,
-    account, amount,
+    account, amount, pid, mgr, pname, ptitle, pdept,
   };
 }
 
@@ -91,6 +103,11 @@ const COLUMNS = {
   users: { id: "users", name: "Users", columnType: "number" },
   account: { id: "account", name: "Line item", columnType: "text" },
   amount: { id: "amount", name: "Amount", columnType: "number" },
+  pid: { id: "pid", name: "Person Id", columnType: "text" },
+  mgr: { id: "mgr", name: "Manager Id", columnType: "text" },
+  pname: { id: "pname", name: "Name", columnType: "text" },
+  ptitle: { id: "ptitle", name: "Title", columnType: "text" },
+  pdept: { id: "pdept", name: "Department", columnType: "text" },
 };
 
 const SCHEMES = [...PALETTE_OPTIONS, "Custom"];
@@ -130,6 +147,8 @@ function demoConfigFor(chartType) {
       return { dimension1: "cat", measure: "value", measure2: "value2" };
     case "CohortPnL":
       return { dimension1: "account", dimension2: "time", measure: "amount" };
+    case "OrgChart":
+      return { dimension1: "pid", dimension2: "mgr", nodeLabel: "pname", nodeSubtitle: "ptitle", nodeGroup: "pdept" };
     default:
       return { dimension1: "cat", dimension2: "sub", measure: "value" };
   }
