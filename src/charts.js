@@ -13,7 +13,7 @@ export const CHART_TYPES = [
   // Matrix / Grid
   "Heatmap", "Calendar",
   // Hierarchical
-  "Treemap", "Sunburst", "CirclePacking", "Tree", "Icicle",
+  "Treemap", "Sunburst", "CirclePacking", "Tree", "Icicle", "OrgChart",
   // Part-to-Whole
   "Pie", "Waffle", "Funnel",
   // Flow / Relationship
@@ -35,7 +35,7 @@ export const CHART_TYPES = [
 // give a visual cue. The emoji is stripped when routing (see App.jsx).
 export const CHART_ICONS = {
   Heatmap: "🟦", Calendar: "📅",
-  Treemap: "🟩", Sunburst: "☀️", CirclePacking: "🫧", Tree: "🌳", Icicle: "🧊",
+  Treemap: "🟩", Sunburst: "☀️", CirclePacking: "🫧", Tree: "🌳", Icicle: "🧊", OrgChart: "👥",
   Pie: "🥧", Waffle: "🧇", Funnel: "🔻",
   Sankey: "🔀", Chord: "🔵", Network: "🕸️", ForceGraph: "🪐",
   Line: "📈", Bump: "🏁", AreaBump: "🌊", Stream: "〰️",
@@ -61,6 +61,7 @@ export const CHART_COMPONENTS = {
   Sunburst: lazy(() => import("./plugins/Sunburst")),
   CirclePacking: lazy(() => import("./plugins/CirclePacking")),
   Tree: lazy(() => import("./plugins/Tree")),
+  OrgChart: lazy(() => import("./plugins/OrgChart")),
   Icicle: lazy(() => import("./plugins/Icicle")),
   Pie: lazy(() => import("./plugins/Pie")),
   Waffle: lazy(() => import("./plugins/Waffle")),
